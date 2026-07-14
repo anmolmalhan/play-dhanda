@@ -34,6 +34,7 @@
         "@packages/auth": "workspace:*",
         "@packages/config": "workspace:*",
         "@packages/db": "workspace:*",
+        "@packages/dhanda": "workspace:*",
         "@packages/env": "workspace:*",
         "@scalar/hono-api-reference": "catalog:",
         "better-auth": "catalog:",
@@ -94,6 +95,15 @@
         "typescript": "catalog:",
       },
     },
+    "packages/dhanda": {
+      "name": "@packages/dhanda",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@types/node": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "packages/env": {
       "name": "@packages/env",
       "version": "0.0.0",
@@ -118,6 +128,7 @@
         "@base-ui/react": "catalog:",
         "@packages/auth": "workspace:*",
         "@packages/config": "workspace:*",
+        "@packages/dhanda": "workspace:*",
         "@packages/env": "workspace:*",
         "@remixicon/react": "catalog:",
         "@shadcn/react": "catalog:",
@@ -683,6 +694,8 @@
     "@packages/config": ["@packages/config@workspace:packages/config"],
 
     "@packages/db": ["@packages/db@workspace:packages/db"],
+
+    "@packages/dhanda": ["@packages/dhanda@workspace:packages/dhanda"],
 
     "@packages/env": ["@packages/env@workspace:packages/env"],
 

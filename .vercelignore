@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/bundle
+**/vercel-bundle
+**/.source
+**/.vercel
+.git
+.env
+.env.local
+.env.*.local

@@ -9,10 +9,11 @@ import { HTTPException } from "hono/http-exception"
 import { logger } from "hono/logger"
 import { z } from "zod"
 
+import { subscribe, unsubscribe } from "@/lib/dhanda-rt"
 import { errorHandler, globalErrorResponses, jsonError } from "@/lib/error"
 import { createServer, upgradeWebSocket } from "@/lib/server"
 import { rateLimiterMiddleware, requireFeature } from "@/middlewares"
-import { agentsRouter, authRouter, v1Router, waitlistRouter } from "@/routers"
+import { agentsRouter, authRouter, dhandaRouter, v1Router, waitlistRouter } from "@/routers"
 
 const BUILD_VERSION = getBuildVersion()
 
@@ -147,6 +148,29 @@ socket.addEventListener("message", (event) => {
       }
     }),
   )
+  .get(
+    "/dhanda/ws",
+    describeRoute({
+      tags: ["Dhanda"],
+      description:
+        'Realtime poke channel for a Dhanda room. Pass ?code=ROOM. On any change in the room the server sends { type: "changed" }; the client then refetches /dhanda/rooms/:code/state.',
+      responses: {
+        101: { description: "Switching Protocols: the WebSocket handshake succeeded." },
+      },
+    }),
+    upgradeWebSocket((c) => {
+      const code = c.req.query("code") ?? ""
+      return {
+        onOpen(_event, ws) {
+          if (code) subscribe(code, ws)
+        },
+        onClose(_event, ws) {
+          if (code) unsubscribe(code, ws)
+        },
+      }
+    }),
+  )
+  .route("/dhanda", dhandaRouter)
   .route("/agents", agentsRouter)
   .route("/auth", authRouter)
   .route("/v1", v1Router)

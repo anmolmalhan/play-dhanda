@@ -6,13 +6,14 @@
     "build": "bun ../../.github/scripts/compress-images.ts && bun ../../.github/scripts/docs.ts --strict && fumadocs-mdx && next build",
     "check-types": "fumadocs-mdx && tsc --noEmit",
     "dev": "bun ../../.github/scripts/docs.ts && next dev",
-    "start": "bun .next/standalone/web/next/server.js"
+    "start": "cp -R .next/static .next/standalone/web/next/.next/ && cp -R public .next/standalone/web/next/ && bun .next/standalone/web/next/server.js"
   },
   "dependencies": {
     "@api/hono": "workspace:*",
     "@base-ui/react": "catalog:",
     "@packages/auth": "workspace:*",
     "@packages/config": "workspace:*",
+    "@packages/dhanda": "workspace:*",
     "@packages/env": "workspace:*",
     "@remixicon/react": "catalog:",
     "@shadcn/react": "catalog:",
